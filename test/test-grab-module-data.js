@@ -89,6 +89,28 @@ test('grab-module-data: hosted', async (t) => {
   );
 });
 
+test('grab-module-data: remote tarball', async (t) => {
+  t.plan(1);
+  const context = {
+    path: __dirname,
+    module: {
+      raw: 'https://github.com/caolan/async/archive/HEAD.tar.gz',
+      type: 'remote',
+      hosted: {
+        type: null
+      }
+    },
+    emit: function () {},
+    options: {}
+  };
+
+  await grabModuleData(context);
+  t.notOk(
+    context.meta,
+    'Remote tarballs should not require npm registry metadata'
+  );
+});
+
 test('grab-module-data: inexistant version', async (t) => {
   t.plan(1);
   const context = {
